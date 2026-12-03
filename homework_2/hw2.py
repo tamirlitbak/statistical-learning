@@ -15,7 +15,7 @@ X_train, X_val, y_train, y_val = train_test_split(
     X, y, train_size=8000, test_size=2000, random_state=42
 )
 
-# Replace missing ratings using movie means from the training set.
+# Replace missing ratings using movie means from the training set
 imputer = SimpleImputer(missing_values=0, strategy="mean")
 X_train = imputer.fit_transform(X_train)
 X_val = imputer.transform(X_val)
@@ -23,16 +23,16 @@ X_val = imputer.transform(X_val)
 quantiles = [0.1, 0.25, 0.5, 0.75, 0.9]
 predictions = []
 
-# Fit each quantile model and predict validation ratings.
+# Fit each quantile model and predict the validation ratings
 for q in quantiles:
     model = QuantileRegressor(quantile=q, alpha=0, solver="highs")
     model.fit(X_train, y_train)
     predictions.append(model.predict(X_val))
 
-# Each column contains the predictions of one model.
+# Each column contains the predictions of one model
 predictions = np.column_stack(predictions)
 
-# Calculate validation RMSE and average prediction for each model.
+# Calculate validation RMSE and average prediction for each model
 rmse = np.sqrt(np.mean((y_val[:, None] - predictions) ** 2, axis=0))
 average_predictions = np.mean(predictions, axis=0)
 
